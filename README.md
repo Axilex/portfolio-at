@@ -1,54 +1,180 @@
-# portfolio-at
+# Portfolio API - Vue 3 + TypeScript
 
-This template should help get you started developing with Vue 3 in Vite.
+Portfolio interactif présentant un CV Backend/DevOps sous forme d'API Client (inspiré de Bruno/Postman).
 
-## Recommended IDE Setup
+## 🚀 Démarrage rapide
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
+# Installation des dépendances
 npm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
+# Lancer le serveur de développement (port 3000)
 npm run dev
-```
 
-### Type-Check, Compile and Minify for Production
-
-```sh
+# Build de production
 npm run build
+
+# Prévisualiser le build
+npm run preview
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+## 📁 Structure du projet
 
-```sh
-npm run test:unit
+```
+portfolio-api/
+├── src/
+│   ├── app/
+│   │   ├── main.ts              # Point d'entrée
+│   │   ├── App.vue              # Composant racine
+│   │   │
+│   │   ├── features/            # Modules métier
+│   │   │   ├── Sidebar/
+│   │   │   │   ├── Sidebar.vue
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── CollectionGroup.vue
+│   │   │   │   │   └── CollectionItem.vue
+│   │   │   │   ├── composables/
+│   │   │   │   │   ├── useEndpoints.ts
+│   │   │   │   │   └── mockData.ts
+│   │   │   │   └── index.ts
+│   │   │   │
+│   │   │   ├── RequestPanel/
+│   │   │   │   ├── RequestPanel.vue
+│   │   │   │   └── index.ts
+│   │   │   │
+│   │   │   └── ResponsePanel/
+│   │   │       ├── ResponsePanel.vue
+│   │   │       └── index.ts
+│   │   │
+│   │   ├── shared/              # Code partagé
+│   │   │   └── types/
+│   │   │       └── index.ts
+│   │   │
+│   │   └── styles/
+│   │       └── main.css         # Tailwind + styles globaux
+│   │
+│   └── tests/                   # Tests séparés
+│
+├── vite.config.ts
+├── tsconfig.json
+├── .oxlintrc.json
+├── .prettierrc.json
+└── package.json
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## 🛠️ Technologies
 
-```sh
-npm run lint
+- **Framework**: Vue 3 (Composition API) + TypeScript
+- **Build Tool**: Vite 5
+- **Styling**: Tailwind CSS v4
+- **Linter**: Oxlint
+- **Formatter**: Prettier
+- **Tests**: Vitest + Vue Test Utils
+
+## 📝 Scripts disponibles
+
+```bash
+# Développement
+npm run dev              # Serveur dev sur port 3000
+
+# Linting & Formatage
+npm run lint             # Vérifier avec Oxlint
+npm run lint:fix         # Corriger automatiquement
+npm run format           # Formater avec Prettier
+npm run format:check     # Vérifier le formatage
+npm run check            # Lint + Format check
+
+# Build
+npm run build            # Build de production
+npm run preview          # Prévisualiser le build
+
+# Tests
+npm run test:unit        # Tests unitaires
 ```
+
+## 🎨 Architecture
+
+### Principes
+
+- **Separation of Concerns**: Logique métier séparée de l'UI
+- **Feature-based**: Organisation par fonctionnalité (comme modules NestJS)
+- **Composables**: Logique réutilisable avec Composition API
+- **Type-safe**: TypeScript strict activé
+
+### Naming conventions
+
+- **Fichiers composants**: `PascalCase.vue` (ex: `Sidebar.vue`)
+- **Composables**: `camelCase` avec préfixe `use` (ex: `useEndpoints.ts`)
+- **Types**: `PascalCase` pour interfaces/types
+- **Variables**: `camelCase`
+
+## 🔧 Configuration
+
+### Alias de paths
+
+```typescript
+'@/*'          → './src/app/*'
+'@features/*'  → './src/app/features/*'
+'@components/*' → './src/app/components/*'
+'@shared/*'    → './src/app/shared/*'
+```
+
+### Tailwind CSS
+
+Design system dark theme avec palette de couleurs personnalisée pour l'aspect API client.
+
+## 📦 Fonctionnalités implémentées
+
+- ✅ Sidebar avec collections d'endpoints
+- ✅ Request Panel (méthode HTTP + URL)
+- ✅ Response Panel avec syntax highlighting JSON
+- ✅ Copier vers presse-papier
+- ✅ Télécharger réponse en JSON
+- ✅ 16 endpoints mockés (Profil, Expérience, Projets, Formation, Contact)
+- ✅ Animations de chargement
+- ✅ Design responsive
+
+## 🚧 Roadmap
+
+### Phase 2: Backend Integration
+
+- [ ] NestJS API backend
+- [ ] PostgreSQL + Prisma
+- [ ] Vraies requêtes HTTP
+
+### Phase 3: Features avancées
+
+- [ ] Historique des requêtes
+- [ ] Mode dark/light
+- [ ] Export CSV
+
+### Phase 4: DevOps
+
+- [ ] Docker + Docker Compose
+- [ ] CI/CD GitHub Actions
+- [ ] Déploiement VPS
+
+## 📚 Documentation
+
+Consultez le **Portfolio Architecture Guide.pdf** pour:
+
+- Architecture détaillée
+- Conventions de code
+- Workflow de développement
+- Testing strategy
+
+## 🤝 Contribution
+
+```bash
+# Créer une branche feature
+git checkout -b feature/nom-feature
+
+# Commits (Conventional Commits)
+git commit -m "feat: add new feature"
+git commit -m "fix: correct bug"
+git commit -m "refactor: improve code"
+```
+
+## 📄 Licence
+
+MIT
