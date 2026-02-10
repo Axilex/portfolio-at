@@ -4,12 +4,12 @@
     <button
       class="w-full flex items-center justify-between text-[var(--color-text-secondary)] hover:bg-[var(--color-app-hover)] transition-colors font-semibold"
       style="padding: 14px 24px; font-size: var(--font-group-title)"
-      @click="emit('toggle')"
+      @click="toggleCollapsed"
     >
       <div class="flex items-center" style="gap: 12px">
         <svg
           class="transition-transform duration-150"
-          :class="{ 'rotate-90': isOpen }"
+          :class="{ 'rotate-90': !isCollapsed }"
           :style="{ color: 'var(--color-text-muted)' }"
           style="width: 16px; height: 16px"
           fill="none"
@@ -39,13 +39,13 @@
       leave-from-class="opacity-100 max-h-[600px]"
       leave-to-class="opacity-0 max-h-0"
     >
-      <div v-show="isOpen" style="padding: 8px 0">
+      <div v-show="!isCollapsed" style="padding: 8px 0">
         <CollectionItem
           v-for="endpoint in collection.endpoints"
           :key="endpoint.id"
           :endpoint="endpoint"
           :is-active="activeEndpointId === endpoint.id"
-          @click="handleSelectEndpoint(endpoint)"
+          @click="emit('selectEndpoint', endpoint)"
         />
       </div>
     </transition>
@@ -59,18 +59,16 @@ import type { Collection, Endpoint } from '@shared/types';
 
 const props = defineProps<{
   collection: Collection;
-  isOpen: boolean;
+  activeEndpointId: string | null;
 }>();
 
 const emit = defineEmits<{
-  toggle: [];
   selectEndpoint: [endpoint: Endpoint];
 }>();
 
-const activeEndpointId = ref<string | null>(null);
+const isCollapsed = ref(true);
 
-const handleSelectEndpoint = (endpoint: Endpoint) => {
-  activeEndpointId.value = endpoint.id;
-  emit('selectEndpoint', endpoint);
+const toggleCollapsed = () => {
+  isCollapsed.value = !isCollapsed.value;
 };
 </script>

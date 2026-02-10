@@ -12,7 +12,7 @@
         padding: '6px 12px',
         fontSize: 'var(--font-badge)',
         backgroundColor: isActive ? methodColor : `${methodColor}20`,
-        color: isActive ? '#1a1a1a' : methodColor,
+        color: isActive ? 'var(--color-text-dark)' : methodColor,
       }"
     >
       {{ endpoint.method }}
@@ -36,27 +36,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { Endpoint } from '@shared/types';
+import { getMethodColor } from '@/shared/utils';
 
 const props = defineProps<{
   endpoint: Endpoint;
   isActive: boolean;
 }>();
 
-const methodColor = computed(() => {
-  const method = props.endpoint.method.toLowerCase();
-  switch (method) {
-    case 'get':
-      return '#4ade80';
-    case 'post':
-      return '#fbbf24';
-    case 'put':
-      return '#60a5fa';
-    case 'patch':
-      return '#c084fc';
-    case 'delete':
-      return '#f87171';
-    default:
-      return '#9d9d9d';
-  }
-});
+const methodColor = computed(() => getMethodColor(props.endpoint.method));
 </script>

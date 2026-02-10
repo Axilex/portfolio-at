@@ -10,6 +10,7 @@
   --color-text-primary: #e4e4e4;
   --color-text-secondary: #a0a0a0;
   --color-text-muted: #6b6b6b;
+  --color-text-dark: #1a1a1a;
 
   --color-accent-primary: #4fc3f7;
 
@@ -65,4 +66,18 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #4a4a4a;
+}
+
+/* Animation pour le spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
 }

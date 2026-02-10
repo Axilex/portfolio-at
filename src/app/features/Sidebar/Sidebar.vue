@@ -19,11 +19,10 @@
     <!-- Collections -->
     <div class="flex-1 overflow-y-auto" style="padding: 16px 0">
       <CollectionGroup
-        v-for="(collection, index) in collections"
+        v-for="collection in collections"
         :key="collection.name"
         :collection="collection"
-        :is-open="openCollectionIndex === index"
-        @toggle="toggleCollection(index)"
+        :active-endpoint-id="activeEndpointId"
         @select-endpoint="handleSelectEndpoint"
       />
     </div>
@@ -40,13 +39,10 @@ const emit = defineEmits<{
   selectEndpoint: [endpoint: Endpoint];
 }>();
 
-const openCollectionIndex = ref<number | null>(0);
-
-const toggleCollection = (index: number) => {
-  openCollectionIndex.value = openCollectionIndex.value === index ? null : index;
-};
+const activeEndpointId = ref<string | null>(null);
 
 const handleSelectEndpoint = (endpoint: Endpoint) => {
+  activeEndpointId.value = endpoint.id;
   emit('selectEndpoint', endpoint);
 };
 </script>
