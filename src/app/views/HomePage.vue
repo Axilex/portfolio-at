@@ -17,7 +17,7 @@
       <!-- Si endpoint sélectionné : split view -->
       <template v-else>
         <!-- Request Panel (haut) -->
-        <div class="h-1/2 border-b border-[var(--color-app-border)]">
+        <div class="h-1/4 border-b border-[var(--color-app-border)]">
           <RequestPanel
             :method="selectedEndpoint.method"
             :url="`https://api.portfolio.dev${selectedEndpoint.path}`"
@@ -26,7 +26,7 @@
         </div>
 
         <!-- Response Panel (bas) -->
-        <div class="h-1/2">
+        <div class="h-3/4">
           <ResponsePanel :response="response" />
         </div>
       </template>
