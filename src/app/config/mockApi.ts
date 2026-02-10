@@ -1,4 +1,4 @@
-import { mockedResponses } from '@/data/response';
+import { mockedResponses, type ResponseData } from '@/data/response';
 
 export interface MockResponse {
   status: number;
@@ -7,6 +7,7 @@ export interface MockResponse {
   headers: Record<string, string>;
   time: number;
   size: string;
+  displayMode?: 'pretty' | 'json';
 }
 
 export interface RequestConfig {
@@ -29,14 +30,17 @@ export async function mockApiRequest(config: RequestConfig): Promise<MockRespons
   const path = extractPath(config.url);
 
   // Récupérer les données mockées depuis response.ts
-  const data = mockedResponses[path] || {
-    error: true,
-    message: `Endpoint not found: ${path}`,
-    availableEndpoints: Object.keys(mockedResponses),
+  const responseData: ResponseData = mockedResponses[path] || {
+    data: {
+      error: true,
+      message: `Endpoint not found: ${path}`,
+      availableEndpoints: Object.keys(mockedResponses),
+    },
+    displayMode: 'json',
   };
 
   // Calculer la taille de la réponse
-  const jsonString = JSON.stringify(data, null, 2);
+  const jsonString = JSON.stringify(responseData.data, null, 2);
   const sizeInBytes = new Blob([jsonString]).size;
   const size = formatSize(sizeInBytes);
 
@@ -53,19 +57,21 @@ export async function mockApiRequest(config: RequestConfig): Promise<MockRespons
       headers: generateHeaders(),
       time: delay,
       size: '0.1KB',
+      displayMode: 'json',
     };
   }
 
   // Déterminer le status selon la méthode et les données
-  const status = determineStatus(config.method, data);
+  const status = determineStatus(config.method, responseData.data);
 
   return {
     status: status.code,
     statusText: status.text,
-    data,
+    data: responseData.data,
     headers: generateHeaders(),
     time: delay,
     size,
+    displayMode: responseData.displayMode || 'pretty',
   };
 }
 

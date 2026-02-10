@@ -10,7 +10,6 @@
   --color-text-primary: #e4e4e4;
   --color-text-secondary: #a0a0a0;
   --color-text-muted: #6b6b6b;
-  --color-text-dark: #1a1a1a;
 
   --color-accent-primary: #4fc3f7;
 
@@ -19,6 +18,23 @@
   --color-http-put: #60a5fa;
   --color-http-patch: #c084fc;
   --color-http-delete: #f87171;
+
+  /* Versions avec opacité pour les états inactifs */
+  --color-http-get-subtle: #4ade801f;
+  --color-http-post-subtle: #fbbf241f;
+  --color-http-put-subtle: #60a5fa1f;
+  --color-http-patch-subtle: #c084fc1f;
+  --color-http-delete-subtle: #f871711f;
+
+  /* Couleurs JSON Syntax Highlighting */
+  --color-json-key: #4fc3f7;
+  --color-json-string: #4ade80;
+  --color-json-number: #fbbf24;
+  --color-json-boolean: #c084fc;
+  --color-json-null: #f87171;
+
+  /* Fond pour la zone de réponse (Pretty mode) */
+  --color-response-bg: #1f1f1f;
 
   /* TAILLES FIXES EN PX */
   --font-header-title: 20px;

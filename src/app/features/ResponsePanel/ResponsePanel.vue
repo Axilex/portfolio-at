@@ -77,8 +77,8 @@
       </div>
 
       <!-- Response Body -->
-      <div v-else-if="activeTab === 'body'" class="h-full overflow-y-auto" style="padding: 24px">
-        <ResponseBody :data="response.data" />
+      <div v-else-if="activeTab === 'body'" class="h-full">
+        <ResponseBody :data="response.data" :display-mode="response.displayMode" />
       </div>
 
       <!-- Headers -->

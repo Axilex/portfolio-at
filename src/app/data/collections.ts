@@ -1,77 +1,89 @@
-import { Collection } from '@/shared/types';
+// src/app/data/collections.ts
+import type { Collection } from '@shared/types';
 
 export const collections: Collection[] = [
   {
-    name: 'PROFIL',
+    id: 'profile',
+    name: 'Profil',
     endpoints: [
       {
-        id: 'profile-get',
+        id: 'get-profile',
+        name: 'Obtenir le profil',
         method: 'GET',
         path: '/v1/profile',
-        description: 'Obtenir les informations du profil',
-        tags: ['public'],
+        description: 'Récupère les informations complètes du profil',
       },
       {
-        id: 'profile-skills-get',
-        method: 'GET',
-        path: '/v1/profile/skills',
-        description: 'Liste des compétences techniques',
-        tags: ['public'],
+        id: 'get-contact',
+        name: 'Informations de contact',
+        method: 'POST',
+        path: '/v1/contact',
+        description: 'Coordonnées et disponibilité',
       },
     ],
   },
   {
-    name: 'EXPÉRIENCE',
+    id: 'experience',
+    name: 'Expérience',
     endpoints: [
       {
-        id: 'experience-get',
+        id: 'get-experience',
+        name: 'Liste des expériences',
         method: 'GET',
         path: '/v1/experience',
-        description: 'Historique professionnel',
-        tags: ['public'],
+        description: 'Récupère toutes les expériences professionnelles',
       },
     ],
   },
   {
-    name: 'PROJETS',
+    id: 'skills',
+    name: 'Compétences',
     endpoints: [
       {
-        id: 'projects-get',
+        id: 'get-skills',
+        name: 'Toutes les compétences',
         method: 'GET',
-        path: '/v1/projects',
-        description: 'Liste des projets réalisés',
-        tags: ['public'],
+        path: '/v1/skills',
+        description: 'Compétences techniques par catégorie',
       },
     ],
   },
   {
-    name: 'FORMATION',
+    id: 'education',
+    name: 'Formation',
     endpoints: [
       {
-        id: 'education-get',
+        id: 'get-education',
+        name: 'Parcours académique',
         method: 'GET',
         path: '/v1/education',
-        description: 'Parcours académique',
-        tags: ['public'],
+        description: 'Formation et diplômes',
       },
     ],
   },
   {
-    name: 'CONTACT',
+    id: 'projects',
+    name: 'Projets',
     endpoints: [
       {
-        id: 'contact-get',
+        id: 'get-projects',
+        name: 'Liste des projets',
         method: 'GET',
-        path: '/v1/contact',
-        description: 'Informations de contact',
-        tags: ['public'],
+        path: '/v1/projects',
+        description: 'Projets professionnels et réalisations',
       },
+    ],
+  },
+  {
+    id: 'stats',
+    name: 'Statistiques',
+    endpoints: [
       {
-        id: 'contact-message-post',
-        method: 'POST',
-        path: '/v1/contact/message',
-        description: 'Envoyer un message',
-        tags: ['public'],
+        id: 'get-stats',
+        name: 'Statistiques globales',
+        method: 'GET',
+        path: '/v1/stats',
+        description: 'Métriques et statistiques de carrière',
       },
     ],
   },
