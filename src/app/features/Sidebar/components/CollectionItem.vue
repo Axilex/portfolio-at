@@ -11,7 +11,9 @@
         minWidth: '64px',
         padding: '6px 12px',
         fontSize: 'var(--font-badge)',
-        backgroundColor: isActive ? methodColor : `${methodColor}20`,
+        backgroundColor: isActive
+          ? methodColor
+          : `color-mix(in srgb, ${methodColor} 20%, transparent)`,
         color: isActive ? 'var(--color-text-dark)' : methodColor,
       }"
     >
