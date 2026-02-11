@@ -3,7 +3,7 @@
   <div
     v-if="isString && !isUrl && !isEmail"
     class="rounded-md text-[var(--color-text-primary)] bg-[var(--color-app-bg)] border border-[var(--color-app-border)]"
-    style="padding: 10px 14px; font-size: 14px; line-height: 1.5"
+    style="padding: 11px 15px; font-size: 15px; line-height: 1.5"
   >
     {{ value }}
   </div>
@@ -13,14 +13,14 @@
     v-else-if="isNumber"
     class="flex items-center rounded-md border"
     style="
-      padding: 10px 14px;
-      gap: 8px;
-      background: linear-gradient(135deg, #fbbf2415 0%, transparent 100%);
-      border-color: #fbbf2440;
+      padding: 11px 15px;
+      gap: 10px;
+      background: linear-gradient(135deg, #f59e0b15 0%, transparent 100%);
+      border-color: #f59e0b50;
     "
   >
     <svg
-      style="width: 16px; height: 16px; color: var(--color-json-number)"
+      style="width: 18px; height: 18px; color: #f59e0b"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -32,7 +32,7 @@
         d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"
       />
     </svg>
-    <span class="text-[var(--color-json-number)] font-semibold" style="font-size: 16px">
+    <span class="font-semibold" style="font-size: 17px; color: #f59e0b">
       {{ formattedValue }}
     </span>
   </div>
@@ -42,14 +42,14 @@
     v-else-if="isBoolean && value"
     class="flex items-center rounded-md border"
     style="
-      padding: 10px 14px;
-      gap: 8px;
-      background: linear-gradient(135deg, #4ade8015 0%, transparent 100%);
-      border-color: #4ade8040;
+      padding: 11px 15px;
+      gap: 10px;
+      background: linear-gradient(135deg, #10b98115 0%, transparent 100%);
+      border-color: #10b98150;
     "
   >
     <svg
-      style="width: 18px; height: 18px; color: var(--color-http-get)"
+      style="width: 20px; height: 20px; color: #10b981"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -57,7 +57,7 @@
     >
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
     </svg>
-    <span class="text-[var(--color-http-get)] font-semibold" style="font-size: 14px"> Yes </span>
+    <span class="font-semibold" style="font-size: 15px; color: #10b981"> Yes </span>
   </div>
 
   <!-- Boolean False -->
@@ -65,14 +65,14 @@
     v-else-if="isBoolean && !value"
     class="flex items-center rounded-md border"
     style="
-      padding: 10px 14px;
-      gap: 8px;
-      background: linear-gradient(135deg, #f8717115 0%, transparent 100%);
-      border-color: #f8717140;
+      padding: 11px 15px;
+      gap: 10px;
+      background: linear-gradient(135deg, #ef444415 0%, transparent 100%);
+      border-color: #ef444450;
     "
   >
     <svg
-      style="width: 18px; height: 18px; color: var(--color-http-delete)"
+      style="width: 20px; height: 20px; color: #ef4444"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -80,17 +80,17 @@
     >
       <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
     </svg>
-    <span class="text-[var(--color-http-delete)] font-semibold" style="font-size: 14px"> No </span>
+    <span class="font-semibold" style="font-size: 15px; color: #ef4444"> No </span>
   </div>
 
   <!-- Null -->
   <div
     v-else-if="isNull"
     class="flex items-center rounded-md bg-[var(--color-app-bg)] border border-[var(--color-app-border)]"
-    style="padding: 10px 14px; gap: 8px"
+    style="padding: 11px 15px; gap: 10px"
   >
     <svg
-      style="width: 16px; height: 16px; color: var(--color-text-muted)"
+      style="width: 18px; height: 18px; color: var(--color-text-muted)"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -98,7 +98,7 @@
     >
       <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
     </svg>
-    <span class="text-[var(--color-text-muted)] italic" style="font-size: 14px"> N/A </span>
+    <span class="text-[var(--color-text-muted)] italic" style="font-size: 15px"> N/A </span>
   </div>
 
   <!-- URL (clickable avec label intelligent) -->
@@ -107,25 +107,20 @@
     :href="value"
     target="_blank"
     rel="noopener noreferrer"
-    class="flex items-center rounded-md border border-[var(--color-accent-primary)] hover:bg-[var(--color-app-hover)] transition-colors group"
+    class="flex items-center rounded-md border hover:bg-[var(--color-app-hover)] transition-all group"
     style="
-      padding: 10px 14px;
-      gap: 8px;
-      background: linear-gradient(135deg, #4fc3f715 0%, transparent 100%);
+      padding: 11px 15px;
+      gap: 10px;
+      background: linear-gradient(135deg, #3b82f615 0%, #06b6d415 100%);
+      border-color: #3b82f650;
     "
   >
-    <component
-      :is="urlIcon"
-      style="width: 18px; height: 18px; color: var(--color-accent-primary)"
-    />
-    <span
-      class="text-[var(--color-accent-primary)] group-hover:underline font-medium"
-      style="font-size: 14px"
-    >
+    <component :is="urlIcon" style="width: 20px; height: 20px; color: #3b82f6" />
+    <span class="font-medium group-hover:underline" style="font-size: 15px; color: #3b82f6">
       {{ urlLabel }}
     </span>
     <svg
-      style="width: 14px; height: 14px; color: var(--color-accent-primary); opacity: 0.6"
+      style="width: 16px; height: 16px; color: #06b6d4; opacity: 0.7; margin-left: auto"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -143,15 +138,16 @@
   <a
     v-else-if="isEmail"
     :href="`mailto:${value}`"
-    class="flex items-center rounded-md border border-[var(--color-accent-primary)] hover:bg-[var(--color-app-hover)] transition-colors group"
+    class="flex items-center rounded-md border hover:bg-[var(--color-app-hover)] transition-all group"
     style="
-      padding: 10px 14px;
-      gap: 8px;
-      background: linear-gradient(135deg, #4fc3f715 0%, transparent 100%);
+      padding: 11px 15px;
+      gap: 10px;
+      background: linear-gradient(135deg, #3b82f615 0%, #06b6d415 100%);
+      border-color: #3b82f650;
     "
   >
     <svg
-      style="width: 18px; height: 18px; color: var(--color-accent-primary)"
+      style="width: 20px; height: 20px; color: #3b82f6"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -163,10 +159,7 @@
         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
       />
     </svg>
-    <span
-      class="text-[var(--color-accent-primary)] group-hover:underline font-medium"
-      style="font-size: 14px"
-    >
+    <span class="font-medium group-hover:underline" style="font-size: 15px; color: #3b82f6">
       {{ value }}
     </span>
   </a>
@@ -175,7 +168,7 @@
   <div
     v-else
     class="rounded-md text-[var(--color-text-primary)] bg-[var(--color-app-bg)] border border-[var(--color-app-border)]"
-    style="padding: 10px 14px; font-size: 14px"
+    style="padding: 11px 15px; font-size: 15px"
   >
     {{ value }}
   </div>
@@ -185,7 +178,7 @@
 import { computed, h } from 'vue';
 
 const props = defineProps<{
-  value: unknown;
+  value: any;
 }>();
 
 const isString = computed(() => typeof props.value === 'string');
@@ -208,7 +201,6 @@ const isEmail = computed(() => {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(props.value);
 });
 
-// Extraire un label intelligent depuis l'URL
 const urlLabel = computed(() => {
   if (!isUrl.value) return '';
 
@@ -216,7 +208,6 @@ const urlLabel = computed(() => {
     const url = new URL(props.value);
     const hostname = url.hostname.toLowerCase();
 
-    // Mapping des domaines connus
     if (hostname.includes('linkedin.com')) return 'LinkedIn';
     if (hostname.includes('github.com')) return 'GitHub';
     if (hostname.includes('gitlab.com')) return 'GitLab';
@@ -231,7 +222,6 @@ const urlLabel = computed(() => {
     if (hostname.includes('dribbble.com')) return 'Dribbble';
     if (hostname.includes('behance.net')) return 'Behance';
 
-    // Pour les sites personnels, extraire le domaine principal
     const parts = hostname.split('.');
     if (parts.length >= 2) {
       const domain = parts[parts.length - 2];
@@ -244,20 +234,18 @@ const urlLabel = computed(() => {
   }
 });
 
-// Icône selon le type d'URL
 const urlIcon = computed(() => {
   if (!isUrl.value) return null;
 
   const label = urlLabel.value.toLowerCase();
 
-  // GitHub icon
   if (label === 'github') {
     return h(
       'svg',
       {
         fill: 'currentColor',
         viewBox: '0 0 24 24',
-        style: { width: '18px', height: '18px', color: 'var(--color-accent-primary)' },
+        style: { width: '18px', height: '18px' },
       },
       [
         h('path', {
@@ -267,14 +255,13 @@ const urlIcon = computed(() => {
     );
   }
 
-  // LinkedIn icon
   if (label === 'linkedin') {
     return h(
       'svg',
       {
         fill: 'currentColor',
         viewBox: '0 0 24 24',
-        style: { width: '18px', height: '18px', color: 'var(--color-accent-primary)' },
+        style: { width: '18px', height: '18px' },
       },
       [
         h('path', {
@@ -284,7 +271,6 @@ const urlIcon = computed(() => {
     );
   }
 
-  // Default link icon
   return h(
     'svg',
     {
@@ -292,7 +278,7 @@ const urlIcon = computed(() => {
       viewBox: '0 0 24 24',
       stroke: 'currentColor',
       'stroke-width': '2',
-      style: { width: '18px', height: '18px', color: 'var(--color-accent-primary)' },
+      style: { width: '18px', height: '18px' },
     },
     [
       h('path', {
@@ -306,7 +292,6 @@ const urlIcon = computed(() => {
 
 const formattedValue = computed(() => {
   if (typeof props.value === 'number') {
-    // Format numbers with thousands separator
     return new Intl.NumberFormat('fr-FR').format(props.value);
   }
   return props.value;

@@ -1,17 +1,4 @@
-const LONG_TEXT_KEYS = [
-  'bio',
-  'description',
-  'summary',
-  'about',
-  'details',
-  'overview',
-  'content',
-  'text',
-  'message',
-  'note',
-  'comment',
-  'responsibilities',
-  'achievements',
-];
-
-export default LONG_TEXT_KEYS;
+export { LONG_TEXT_KEYS } from './field-types';
+export { COLLAPSIBLE_KEYS } from './skill-levels';
+export { KEYWORDS } from './keywords';
+export { skillColors } from './skill-colors';

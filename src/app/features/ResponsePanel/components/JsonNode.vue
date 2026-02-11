@@ -42,7 +42,7 @@
       <div v-if="isExpanded" :style="{ marginLeft: `${indent}px` }">
         <template v-if="isArray">
           <JsonNode
-            v-for="(item, index) in data as any[]"
+            v-for="(item, index) in data as JsonValue[]"
             :key="index"
             :data="item"
             :path="[...path, index.toString()]"
@@ -55,7 +55,7 @@
         </template>
         <template v-else>
           <JsonNode
-            v-for="(value, key) in data as Record<string, any>"
+            v-for="(value, key) in data as JsonObject"
             :key="key"
             :data="value"
             :path="[...path, key]"
@@ -88,9 +88,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { JsonObject, JsonValue } from '@/shared/types';
 
 const props = defineProps<{
-  data: unknown;
+  data: JsonValue;
   path: string[];
   level: number;
   currentKey?: string;
@@ -120,21 +121,21 @@ const isArray = computed(() => {
 
 const hasChildren = computed(() => {
   if (isArray.value) {
-    return props.data.length > 0;
+    return (props.data as JsonValue[]).length > 0;
   }
-  if (isObject.value) {
-    return Object.keys(props.data).length > 0;
+  if (isObject.value && !isArray.value) {
+    return Object.keys(props.data as JsonObject).length > 0;
   }
   return false;
 });
 
 const itemCount = computed(() => {
   if (isArray.value) {
-    const length = props.data.length;
+    const length = (props.data as JsonValue[]).length;
     return `${length} item${length !== 1 ? 's' : ''}`;
   }
-  if (isObject.value) {
-    const length = Object.keys(props.data).length;
+  if (isObject.value && !isArray.value) {
+    const length = Object.keys(props.data as JsonObject).length;
     return `${length} key${length !== 1 ? 's' : ''}`;
   }
   return '';
