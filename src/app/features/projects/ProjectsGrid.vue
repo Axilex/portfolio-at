@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { Component } from 'vue';
+import type { Component } from 'vue';
 import Section from '@/shared/components/layout/Section.vue';
 import Container from '@/shared/components/layout/Container.vue';
 import { ApiEndpointCard, DiagramCard, CodeSnippetCard, FullProjectCard } from './components';
