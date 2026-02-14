@@ -50,7 +50,7 @@
 
       <div class="bio__avatar">
         <div class="bio__avatar-circle">
-          <span class="bio__avatar-text">BD</span>
+          <img src="/at.png" alt="Alexis Telliez" class="bio__avatar-image" />
         </div>
       </div>
     </div>
@@ -177,6 +177,8 @@ defineProps<Props>();
   justify-content: center;
   box-shadow: var(--shadow-glow);
   position: relative;
+  padding: 4px;
+  overflow: hidden;
 }
 
 .bio__avatar-circle::before {
@@ -190,10 +192,12 @@ defineProps<Props>();
   z-index: -1;
 }
 
-.bio__avatar-text {
-  font-size: 64px;
-  font-weight: 700;
-  color: var(--color-bg-primary);
+.bio__avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--color-bg-secondary);
 }
 
 @media (min-width: 1024px) {
@@ -206,10 +210,6 @@ defineProps<Props>();
     width: 280px;
     height: 280px;
   }
-
-  .bio__avatar-text {
-    font-size: 96px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -220,10 +220,6 @@ defineProps<Props>();
   .bio__avatar-circle {
     width: 150px;
     height: 150px;
-  }
-
-  .bio__avatar-text {
-    font-size: 48px;
   }
 }
 </style>
