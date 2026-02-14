@@ -10,7 +10,7 @@ export const useAbout = () => {
   };
 
   const getTotalYearsOfExperience = (): number => {
-    const firstYear = 2019; // Année de début
+    const firstYear = 2021; // Année de début
     const currentYear = new Date().getFullYear();
     return currentYear - firstYear;
   };
