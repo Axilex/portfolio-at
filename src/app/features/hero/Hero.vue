@@ -9,7 +9,7 @@
             <button class="btn btn--primary" @click="handleScrollToProjects">
               Voir mes projets
             </button>
-            <button class="btn btn--secondary" @click="handleScrollToContact">Me contacter</button>
+            <button class="btn btn--secondary" @click="handleScrollToAbout">En savoir plus</button>
           </div>
         </div>
       </div>
@@ -29,8 +29,8 @@ const handleScrollToProjects = () => {
   scrollToElement(SECTION_IDS.PROJECTS, 80);
 };
 
-const handleScrollToContact = () => {
-  scrollToElement(SECTION_IDS.CONTACT, 80);
+const handleScrollToAbout = () => {
+  scrollToElement(SECTION_IDS.ABOUT, 80);
 };
 </script>
 

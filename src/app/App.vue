@@ -1,12 +1,14 @@
 <template>
   <div id="app">
     <Hero />
+    <About />
     <ProjectsGrid />
   </div>
 </template>
 
 <script setup lang="ts">
 import Hero from '@/features/hero/Hero.vue';
+import { About } from '@/features/about';
 import ProjectsGrid from '@/features/projects/ProjectsGrid.vue';
 </script>
 

@@ -14,3 +14,30 @@ export interface Breakpoint {
   desktop: boolean;
   large: boolean;
 }
+
+export type SkillLevel = 'expert' | 'advanced' | 'intermediate';
+
+export interface Skill {
+  name: string;
+  level: SkillLevel;
+  percentage: number;
+  color: string;
+}
+
+export interface Experience {
+  id: string;
+  company: string;
+  position: string;
+  period: string;
+  description: string;
+  technologies: string[];
+  current?: boolean;
+}
+
+export interface Education {
+  id: string;
+  school: string;
+  degree: string;
+  period: string;
+  description?: string;
+}
