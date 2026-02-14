@@ -198,6 +198,15 @@ defineProps<Props>();
   object-fit: cover;
   border-radius: 50%;
   background: var(--color-bg-secondary);
+  transition: transform var(--transition-base);
+}
+
+.bio__avatar-circle:hover {
+  transform: scale(1.05) rotate(5deg);
+}
+
+.bio__avatar-circle:hover .bio__avatar-image {
+  transform: scale(1.1);
 }
 
 @media (min-width: 1024px) {
@@ -209,6 +218,7 @@ defineProps<Props>();
   .bio__avatar-circle {
     width: 280px;
     height: 280px;
+    transition: transform var(--transition-base);
   }
 }
 
@@ -220,6 +230,7 @@ defineProps<Props>();
   .bio__avatar-circle {
     width: 150px;
     height: 150px;
+    transition: transform var(--transition-base);
   }
 }
 </style>
