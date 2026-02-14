@@ -3,6 +3,7 @@
     <Hero />
     <About />
     <ProjectsGrid />
+    <Contact />
   </div>
 </template>
 
@@ -10,6 +11,7 @@
 import Hero from '@/features/hero/Hero.vue';
 import { About } from '@/features/about';
 import ProjectsGrid from '@/features/projects/ProjectsGrid.vue';
+import { Contact } from '@/features/contact';
 </script>
 
 <style>
