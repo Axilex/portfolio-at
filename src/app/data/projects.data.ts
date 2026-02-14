@@ -12,4 +12,12 @@ export const projectsData: Project[] = [
     githubUrl: 'https://github.com/axilex/portfolio-at',
     liveUrl: 'https://portfolio-at-phi.vercel.app/',
   },
+  {
+    id: '2',
+    type: 'full',
+    title: 'Ski 2025 - Liste de Courses Collaborative',
+    description:
+      "Application web temps réel pour la gestion collaborative d'une liste de courses de vacances au ski. Architecture hybride Firebase avec authentification anonyme/custom token, synchronisation Firestore multi-utilisateurs, et système de catégorisation intelligent. Interface moderne avec planning hebdomadaire des repas et gestion d'état réactive.",
+    tags: getTechsByNames(['React', 'TypeScript', 'Firebase', 'Firestore', 'Tailwind CSS', 'Vite']),
+  },
 ];
